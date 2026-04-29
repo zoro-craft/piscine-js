@@ -12,20 +12,18 @@ function indexOf(arr, value, start = 0){
     return -1
 }
 
-function lastIndexOf(arr, value, start = 0){
+function lastIndexOf(arr, value, start = arr.length -1){
     //handle negative start
     if (start < 0) {
         start = arr.length + start
     }
-    let index = -1
     //loop over the array
-    // arr = arr.slice(start, arr.length)
-    for (let i = start; i < arr.length; i++){
+    for (let i = start; i >= 0; i--){
         if (arr[i]== value){
-            index = i
+            return i
         }
     }
-    return index
+    return -1
 }
 
 function includes(arr, value){
