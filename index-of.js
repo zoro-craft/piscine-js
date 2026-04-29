@@ -1,31 +1,33 @@
-function indexOf(arr, value, startIndex = 0){
-    let id = -1
-    let found = false
-    arr.slice(startIndex).forEach((element, index)=>{
-        if (element === value && !found) {
-            id = index
-            found = true
+function indexOf(arr, value, start = 0){
+    //handle negative start
+    if (start < 0) {
+        start = arr.length + start
+    }
+    //loop over the array
+    for (let i = start; i < arr.length; i++){
+        if (arr[i]== value){
+            return i
         }
-    })
-    return found ? id + startIndex : -1
+    }
+    return -1
 }
 
-function lastIndexOf(arr, value, end = arr.length-1){
-    let id = -1
-     arr.slice(0, end+1).forEach((element, index)=>{
-        if (element === value) {
-            id = index
+function lastIndexOf(arr, value, start = 0){
+    //handle negative start
+    if (start < 0) {
+        start = arr.length + start
+    }
+    let index = -1
+    //loop over the array
+    // arr = arr.slice(start, arr.length)
+    for (let i = start; i < arr.length; i++){
+        if (arr[i]== value){
+            index = i
         }
-    })
-    return id
+    }
+    return index
 }
 
 function includes(arr, value){
-    let doesExist = false
-    arr.forEach((element)=>{
-        if (element === value ){
-            doesExist = true 
-        }
-    })
-    return doesExist
+    return indexOf(arr, value) === -1 ? false : true
 }
