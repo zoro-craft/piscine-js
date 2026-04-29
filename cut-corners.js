@@ -1,16 +1,16 @@
 function ceil (num) {
     let trunked = trunc(num)
-/*     if (num == trunked){
+    if (num == trunked){
         return num
-    } */
+    }
     return trunked > 0 ? trunked + 1 : trunked
 };
 
 function floor (num) {
     let trunked = trunc(num)
-/*     if (num == trunked){
+    if (num == trunked){
         return num
-    } */
+    }
     return trunked > 0 ? trunked : trunked -1
 };
 
