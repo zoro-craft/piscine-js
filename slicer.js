@@ -1,29 +1,20 @@
-function slice(arg,start, end = arg.length){
-    let result
-    let isArray = Array.isArray(arg)
+function slice(arg, start, end = arg.length){
+    let isString = typeof arg === "string"
+    if (isString){
+        arg = arg.split("")
+    }
 
-    if (isArray) {
-        result = []
-    } else {
-        result = ""
+    if (end < 0) {
+        end = arg.length + end
     }
 
     if (start < 0){
         start = arg.length + start
     }
 
-    if (end < 0){
-        end = arg.length + end
+    let result = []
+    for ( let i = start; i < end; i++){
+        result.push(arg[i])
     }
-
-    for(let i = start; i < end; i++){
-        if (isArray){
-            result.push(arg[i])
-        }else {
-            result+=arg[i]
-        }
-    }
-
-    return result
+    return isString ? result.join("") : result
 }
-console.log(slice('abcdef', -2))
