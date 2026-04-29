@@ -45,5 +45,3 @@ function divide(a, b) {
 function modulo(a, b) {
     return a - multiply(divide(a,b), b)
 }
-
-console.log(modulo(-10,3))
