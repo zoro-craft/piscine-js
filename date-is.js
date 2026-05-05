@@ -1,8 +1,6 @@
 function isValid(date){
-    
-    if (date instanceof Date || typeof date === "number"){
-        return !isNaN(date)
-    }
+
+   if (date instanceof Date || typeof date === "number") return !isNaN(date)
     return false
 }
 
