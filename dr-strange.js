@@ -22,7 +22,6 @@ function addWeek(date) {
   let sub = date - firstDay
   let dayCount = Math.floor(sub / msPerDay) 
   let weekDayIndex = dayCount % 14
-  console.log(weekDayIndex)
   return weekDays[weekDayIndex]
 }
 
@@ -33,6 +32,3 @@ function timeTravel({ date, hour, minute, second }) {
     date2.setSeconds(second)
     return date2
 }
-
-console.log(addWeek(new Date("2020-05-29")))
-
