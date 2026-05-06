@@ -21,7 +21,7 @@ function matchCron(str, date) {
   if (obj.month !== "*" && Number(obj.month) !== date.getMonth() + 1) {
     return false;
   }
-  if (obj.dayOfWeek !== "*" && (Number(obj.dayOfWeek)) !== (date.getDay())) {
+  if (obj.dayOfWeek !== "*" && (Number(obj.dayOfWeek)) !== (date.getDay() || 7)) {
     return false;
   }
   return true;
