@@ -16,6 +16,7 @@ function addWeek(date) {
     "secondSunday",
   ];
 
+
   let firstDay = new Date("0001-01-01")
   let offsetMs = date - firstDay
   let msPerDay = 1000 * 60 * 60 * 24
