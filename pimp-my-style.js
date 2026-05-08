@@ -10,11 +10,11 @@ export function pimp(){
         i++
         if ( i === styles.length){
             growing = false
-            button.classList.toggle("unpimp")
+            buttn.classList.toggle("unpimp")
         }
     }else{
-        button.classList.remove(styles[i])
         i--
+        button.classList.remove(styles[i])
         if (i === 0){
             growing = true
             button.classList.toggle("unpimp")
