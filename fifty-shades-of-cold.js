@@ -9,6 +9,14 @@ function generateClasses(){
 }
 
 function generateColdShades(){
+    const arr = ["aqua", "blue", "turquoise", "green", "cyan", "navy", "purple"]
+    const filtered = colors.filter((item1)=>{
+    const isIncluded = arr.some((item2)=>{
+        return item1.includes(item2)
+    })
+    return isIncluded
+    })
+
     colors.forEach((item)=>{
         const div = document.createElement('div')
         div.className = item
