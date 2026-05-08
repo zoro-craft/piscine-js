@@ -5,7 +5,7 @@ function generateLetters(){
         const div = document.createElement("div")
         div.textContent = alphabet[Math.floor(Math.random() * 26)]
         div.style.fontSize = i + 10 + "px"
-        switch (i){
+        switch (true){
             case i >= 1 && i <= 40 :
                 div.style.fontWeight = 300 
                 break
