@@ -1,26 +1,23 @@
 import {styles} from "./pimp-my-style.data.js"
-let currentPosition = 0
-let firtTime = true
-let toggler = false
+let i = 0
+let growing = true
 
-function pimp(){
+export function pimp(){
+    //get element
     const button = document.querySelector("button")
-    if (currentPosition === 0) {
-        toggler = true
-        if (!firtTime) button.classList.toggle("unpimp")
-    }
-    if (currentPosition === styles.length - 1) {
-        toggler = false
-        button.classList.toggle("unpimp")
-    }
-
-    if (toggler){
-        button.classList.add(styles[currentPosition])
-        currentPosition++
+    if (growing){
+        button.classList.add(styles[i])
+        i++
+        if ( i === styles.length){
+            growing = false
+            button.classList.toggle("unpimp")
+        }
     }else{
-        button.classList.remove(styles[currentPosition])
-        currentPosition--
+        button.classList.remove(styles[i])
+        i--
+        if (i === 0){
+            growing = true
+            button.classList.toggle("unpimp")
+        }
     }
-    firtTime = false
 }
-export {pimp}
