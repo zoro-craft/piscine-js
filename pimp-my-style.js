@@ -10,7 +10,7 @@ export function pimp(){
         i++
         if ( i === styles.length){
             growing = false
-            buttn.classList.toggle("unpimp")
+            button.classList.toggle("unpimp")
         }
     }else{
         i--
