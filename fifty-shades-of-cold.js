@@ -17,7 +17,7 @@ function generateColdShades(){
     return isIncluded
     })
 
-    colors.forEach((item)=>{
+    filtered.forEach((item)=>{
         const div = document.createElement('div')
         div.className = item
         div.textContent = item
