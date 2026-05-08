@@ -1,4 +1,4 @@
-import {styles} from "./dom-2/pimp-my-style.data.js"
+import {styles} from "./pimp-my-style.data.js"
 let currentPosition = 0
 let firtTime = true
 let toggler = false
