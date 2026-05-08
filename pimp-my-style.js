@@ -5,10 +5,10 @@ let growing = true
 export function pimp(){
     //get element
     const button = document.querySelector("button")
-    if (growing){
+    if(growing){
         button.classList.add(styles[i])
         i++
-        if ( i === styles.length){
+        if (i === styles.length){
             growing = false
             button.classList.toggle("unpimp")
         }
