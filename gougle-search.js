@@ -24,9 +24,9 @@ async function gougleSearch(q){
         for (let key in obj){
             obj[key] = resultArr[i]
             i++
-        }
+        } 
         return obj
     }catch(e){
-        return e
+        throw e
     }
 }
