@@ -1,6 +1,9 @@
-async function all(obj){
+function all(obj){
 let resolvedObj = {}
 let objArr = Object.entries(obj)
+if(objArr.length === 0){
+    return Promise.resolve(obj)
+}
 return new Promise((resolve, reject)=>{
     let count = 0
     objArr.forEach(([key, value])=>{
