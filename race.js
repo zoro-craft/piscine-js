@@ -15,13 +15,14 @@ function some(arr, count) {
     return new Promise((resolve, reject) => {
         let resultArr = []
         let resolvedCount = 0
-        arr.forEach((promise => {
+        arr.forEach(((promise, index) => {
             Promise.resolve(promise)
                 .then((value) => {
-                    resultArr.push(value)
+                    resultArr[index] = value
                     resolvedCount++
                     if (resolvedCount === count) {
-                        resolve(resultArr.reverse())
+                        let finalResult = resultArr.filter(item => item !== "")
+                        resolve(finalResult)
                     }
                 })
         }))
