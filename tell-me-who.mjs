@@ -9,7 +9,7 @@ const formattedFiles = files.map((fileName)=>{
     const lastName = firstPart.split('_')[1]
     return `${lastName} ${firstName}`
 })
-const sortedFiles = files.sort((a, b) => a - b)
+const sortedFiles = formattedFiles.sort()
 sortedFiles.forEach((sentence, index)=>{
-    console.log(index + 1, sentence)
+    console.log(index + 1 + ".", sentence)
 })
