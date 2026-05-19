@@ -1,5 +1,5 @@
 import http from "node:http"
-import { writeFile } from "node:fs/promises"
+import { writeFile, mkdir } from "node:fs/promises"
 const allowedFriends = ["Caleb_Squires", "Tyrique_Dalton", "Rahima_Young"]
 const port = 5000
 const server = http.createServer((req, res) => {
@@ -32,6 +32,7 @@ const server = http.createServer((req, res) => {
                 res.end(JSON.stringify({ error: "bad request" }))
                 return
             }
+            await mkdir("./guests", {recursive : true})
             await writeFile(filename, data)
             res.writeHead(200)
             res.end((data))
